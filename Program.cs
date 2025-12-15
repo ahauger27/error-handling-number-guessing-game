@@ -77,18 +77,21 @@ int GetUserGuess()
     while (validInput == false)
     {
         Console.WriteLine("What is your guess?");
-        string? userInput = Console.ReadLine();
+        
         try
         {
-            return int.Parse(userInput);
+            string? userInput = Console.ReadLine();
+            int guess = int.Parse(userInput);
+            validInput = true;
+            return guess;
         }
         catch (FormatException ex)
         {
             Console.WriteLine(ex.Message);
-            return -1;
+            return guess = -1
         }
+        return guess;
     }
-    return -1;
 }    
 
 void GameOver()
